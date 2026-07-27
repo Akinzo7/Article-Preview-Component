@@ -4,7 +4,7 @@
 
 ## Live Demo
 
-[View Live Demo](https://akinzo-rest-countries.netlify.app/)
+[View Live Demo](https://akinzo7.github.io/Article-Preview-Component/)
 
 ## Technologies Used
 
