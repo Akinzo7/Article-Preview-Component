@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
+:root {
+  /* Primary Colors */
+  --color--Dark--Grayish--Blue: hsl(217, 19%, 35%);
+  --color--Dark--Blue: hsl(214, 17%, 51%);
+  --color--Grayish--Blue: hsl(212, 23%, 69%);
+  --color--Light--Grayish--Blue: hsl(210, 46%, 95%);
+
+  /* Font */
+  --font-family: "Manrope", sans-serif;
+  --font-size: 16px;
+  --font-weight--normal: 500;
+  --font-weight--bold: 700;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight--normal);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color--Light--Grayish--Blue);
+}
+
+.container {
+  display: flex;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 750px;
+  border-radius: 12px;
+  background-color: white;
+}
+
+.container > div > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--color--Dark--Grayish--Blue);
+}
+
+.content h1 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight--bold);
+}
+
+.content > p {
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+  color: var(--color--Grayish--Blue);
+  font-weight: var(--font-weight--normal);
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.author img {
+  width: 3rem;
+  border-radius: 50%;
+}
+
+.author-details p:first-child {
+  font-weight: var(--font-weight--bold);
+  color: var(--color--Dark--Grayish--Blue);
+  font-size: 0.9rem;
+}
+
+.author-details p:last-child {
+  font-size: 0.8rem;
+  color: var(--color--Grayish--Blue);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background-color: var(--color--Light--Grayish--Blue);
+  border-radius: 50%;
+  padding: 0.5rem;
+  transition: 0.3s ease-in-out;
+}
+
+button:hover {
+  background-color: var(--color--Dark--Blue);
+}
+
+button:hover > img {
+  filter: brightness(0) invert(1);
+}
+
+.share {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.share_content {
+  top: -4.2rem;
+  left: 50%;
+  bottom: auto;
+  right: auto;
+  transform: translate(-50%, 0%);
+  padding: 0.75rem 2rem;
+  width: max-content;
+  align-items: center;
+  display: none;
+  position: absolute;
+  background-color: var(--color--Dark--Grayish--Blue);
+  border-radius: 0.5rem;
+  gap: 0.75rem;
+  z-index: 10;
+}
+
+.share_content::before {
+  content: "";
+  position: absolute;
+  bottom: 0%;
+  left: 50%;
+  transform: translate(-50%, 50%) rotate(45deg);
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--color--Dark--Grayish--Blue);
+  color: var(--color--Grayish--Blue);
+}
+
+.share.active .share_content {
+  display: flex;
+}
+
+
+.share_content p {
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+  color: var(--color--Grayish--Blue);
+}
+
+.socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+    max-width: 400px;
+    margin: 4rem auto;
+    position: relative;  
+  }
+
+  .container > div {
+    aspect-ratio: 325 / 200;
+  }
+
+  .container > div > img {
+    border-radius: 12px 12px 0 0;
+  }
+
+  .share{
+    position: static;
+  }
+
+  .share_content::before {
+    display: none;
+  }
+
+  .share_content {
+    position: absolute;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    border-radius: 0 0 12px 12px;
+    padding: 1.5rem 2rem;
+    transform: none;
+}
+  .share.active .share_content {
+    display: flex;
+  }
+
+  /* Make the share button darker when active */
+  .share.active button {
+    background-color: var(--color--Dark--Blue);
+  }
+
+  .share.active button > img {
+    filter: brightness(0) invert(1);
+  }
+
+}
